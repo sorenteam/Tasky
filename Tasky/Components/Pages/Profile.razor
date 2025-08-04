@@ -1,0 +1,22 @@
+﻿@page "/profile"
+@inject TaskyDbContext _context
+@using Tasky.Data
+@using MudBlazor
+
+<PageTitle>Profile</PageTitle>
+
+<MudContainer>
+    <MudCard>
+        <MudCardContent>
+            <MudText Typo="Typo.h5">User Profile</MudText>
+            <MudText><strong>Name:</strong> @userName</MudText>
+            <MudText><strong>Email:</strong> @userEmail</MudText>
+            <!-- Add any additional profile fields as needed -->
+        </MudCardContent>
+    </MudCard>
+</MudContainer>
+
+@code {
+    private string userName = "John Doe";  // You can bind this to an actual logged-in user
+    private string userEmail = "johndoe@example.com";  // Same as above
+}

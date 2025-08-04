@@ -1,0 +1,23 @@
+﻿@page "/"
+@inject NavigationManager NavigationManager
+
+<MudContainer>
+    <MudText Typo="Typo.h3">Welcome to Tasky</MudText>
+    <MudText Typo="Typo.body1">Manage your tasks efficiently and stay organized!</MudText>
+
+    <MudButton Color="Color.Primary" OnClick="GoToTaskList">Go to Task List</MudButton>
+    <MudButton Color="Color.Secondary" OnClick="GoToAddTask">Add New Task</MudButton>
+</MudContainer>
+
+@code {
+    // Navigation methods
+    private void GoToTaskList()
+    {
+        NavigationManager.NavigateTo("/tasks");  // Navigate to the Task List page
+    }
+
+    private void GoToAddTask()
+    {
+        NavigationManager.NavigateTo("/add-task");  // Navigate to the Add Task page
+    }
+}

@@ -1,0 +1,44 @@
+﻿@page "/add-task"
+@inject NavigationManager NavigationManager
+@using Tasky.Data
+@using Tasky.Models
+
+<h3>Add New Task</h3>
+
+<EditForm Model="@newTask" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <MudTextField Label="Task Title" @bind-Value="newTask.Title" Required="true" />
+    <MudTextField Label="Task Note" @bind-Value="newTask.Note" Required="true" />
+    <MudDatePicker Label="Date" @bind-Value="newTask.TaskDate" />
+    <MudSelect Label="Level" @bind-Value="newTask.Level">
+        @foreach (var level in Enum.GetValues(typeof(TaskLevel)))
+        {
+            <MudSelectItem Value="@level">@level</MudSelectItem>
+        }
+    </MudSelect>
+    <MudTextField Label="Tags" @bind-Value="newTask.Tags" />
+
+    <MudButton Type="Submit" Color="Color.Primary">Add Task</MudButton>
+</EditForm>
+
+<MudButton OnClick="GoToTaskList" Color="Color.Secondary">Go to Task List</MudButton>
+
+@code {
+    private TaskModel newTask = new TaskModel
+        {
+            TaskDate = DateTime.Now
+        };
+
+    private async Task HandleValidSubmit()
+    {
+        await Task.CompletedTask; 
+        NavigationManager.NavigateTo("/tasks");  
+    }
+
+    private void GoToTaskList()
+    {
+        NavigationManager.NavigateTo("/tasks"); 
+    }
+}

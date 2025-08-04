@@ -1,0 +1,42 @@
+﻿@page "/tasks"
+@inject TaskyDbContext _context
+@using Microsoft.EntityFrameworkCore
+@using Tasky.Data
+@using MudBlazor
+
+<PageTitle>Task List</PageTitle>
+
+<MudContainer>
+    <MudGrid>
+        @foreach (var task in _context.Tasks)
+        {
+            <MudItem xs="12" sm="6" md="4">
+                <MudCard>
+                    <MudCardContent>
+                        <MudText Typo="Typo.h6">@task.Title</MudText>
+                        <MudText>@task.Note</MudText>
+                        <MudText>@task.TaskDate.ToShortDateString()</MudText>
+                        <MudChip T="bool" Color="Color.Primary">@task.Level</MudChip>
+                        <MudChip T="bool" Color="Color.Secondary">@task.Tags</MudChip>
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton Color="Color.Error" OnClick="@(() => DeleteTask(task))">Delete</MudButton>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+        }
+    </MudGrid>
+</MudContainer>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        _context.Tasks.Load();
+    }
+
+    private async Task DeleteTask(Tasky.Models.TaskModel task)
+    {
+        _context.Tasks.Remove(task);
+        await _context.SaveChangesAsync();
+    }
+}
